@@ -191,5 +191,13 @@ document.querySelectorAll("[data-switch-link]").forEach((control) => control.add
 langButton.addEventListener("click", () => setLanguage(language === "tr" ? "en" : "tr"));
 window.addEventListener("scroll", () => document.querySelector(".site-header").classList.toggle("is-scrolled", scrollY > 12), { passive: true });
 
+// Play looping videos only while they are on screen.
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const videoObserver = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
+    if (isIntersecting) target.play().catch(() => {}); else target.pause();
+  }), { threshold: 0.2 });
+  document.querySelectorAll("video").forEach((video) => videoObserver.observe(video));
+}
+
 setLanguage(language, false);
 setMode(mode, false);
